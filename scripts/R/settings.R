@@ -36,7 +36,7 @@ section_dirs <- function(section) {
 ## List with two character vectors: `rigi_only` (94 genes) and
 ## `stat_only` (99 genes).
 path2signs <- file.path(path2repo,
-                        "analysis/figure_01/rigi_vs_stat_only_signatures.rds")
+                        "analysis/figure_01/rigi_vs_stat_only_signatures_union_set.rds")
 
 ## -----------------------------------------------------------------------------
 ## Colours

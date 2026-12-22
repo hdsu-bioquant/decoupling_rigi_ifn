@@ -351,7 +351,7 @@ f1 <- ggplot(md, aes(x = rigi_only2, y = stat_only1,
 f1
 
 pdf(file = paste0(path2figures,
-                  '/a549_quadrantes_across_time_rivera.pdf'),
+                  '/a549_quadrantes_across_time_rivera_union_set.pdf'),
     width=5.0, height=3.0)
 f1
 dev.off()
@@ -367,12 +367,12 @@ cell_table <- md %>%
                       stat_only1, rigi_only2, quadrant_q,
                       IFNL1, IFNL2, IFNB1, OASL, HA)
 write_tsv(cell_table,
-          file = paste0(path2analysis, "/rivera_cell_scores_quadrants.tsv.gz"))
+          file = paste0(path2analysis, "/rivera_cell_scores_quadrants_union_set.tsv.gz"))
 table(cell_table$time_discrete, cell_table$quadrant_q, useNA = "ifany")
 ```
 
 
-# IFN expression per quadrant (panel `quantification_interferon_expression_rivera.pdf`)
+# IFN expression per quadrant (panel `quantification_interferon_expression_rivera_union_set.pdf`)
 
 Log expression of IFNB1, IFNL1 and IFNL2 in quadrant I vs quadrant II
 cells per time point; significance of I vs II within each time point by
@@ -451,7 +451,7 @@ gridExtra::grid.arrange(
 )
 
 pdf(paste0(path2figures,
-           '/quantification_interferon_expression_rivera.pdf'),
+           '/quantification_interferon_expression_rivera_union_set.pdf'),
     width=9.0, height=5.0)
 gridExtra::grid.arrange(
         p_ifnb1,
@@ -477,7 +477,7 @@ prop_q_vs_all_cells_df <- count_df_vs_all_cells %>%
   mutate(prop = n_cells / sum(n_cells))
 
 write_tsv(prop_q_vs_all_cells_df,
-          file = paste0(path2analysis, "/rivera_quadrant_proportions.tsv"))
+          file = paste0(path2analysis, "/rivera_quadrant_proportions_union_set.tsv"))
 
 barplot_prop_q_vs_all_cell <- prop_q_vs_all_cells_df %>%
         filter(!is.na(quadrant_q)) %>%
@@ -498,7 +498,7 @@ ggplot(aes(x = time_discrete,
         legend.position = 'none')
 
 pdf(file = paste0(path2figures,
-                  "/barplot_prop_quadrants_rivera.pdf"),
+                  "/barplot_prop_quadrants_rivera_union_set.pdf"),
     width=5.0, height=2.5)
 barplot_prop_q_vs_all_cell
 dev.off()
@@ -507,7 +507,7 @@ barplot_prop_q_vs_all_cell
 ```
 
 
-# IFNL1, OASL and viral load on the score plane (panel `oasl_ifnl1_ha_rigi_vs_stat.pdf`)
+# IFNL1, OASL and viral load on the score plane (panel `oasl_ifnl1_ha_rigi_vs_stat_union_set.pdf`)
 
 Infected cells (all time points except `Control`) on the RIG-I-only vs
 STAT-only plane, coloured by IFNL1, OASL or HA (viral) expression. Cells
@@ -576,7 +576,7 @@ gridExtra::grid.arrange(
 
 
 pdf(file = paste0(path2figures,
-                  '/oasl_ifnl1_ha_rigi_vs_stat.pdf'),
+                  '/oasl_ifnl1_ha_rigi_vs_stat_union_set.pdf'),
     height=2.5, width=12.0)
 gridExtra::grid.arrange(
         ifnl1, oasl, virus, ncol = 3
@@ -629,7 +629,7 @@ gridExtra::grid.arrange(oasl_vs_rigi_oasl,
                         oasl_vs_rigi_rigi, ncol = 2)
 
 pdf(file = paste0(path2figures,
-                  '/oasl_vs_rigi.pdf'),
+                  '/oasl_vs_rigi_unon_set.pdf'),
     height=3.5, width=7)
 gridExtra::grid.arrange(oasl_vs_rigi_oasl,
                         oasl_vs_rigi_rigi, ncol = 2)

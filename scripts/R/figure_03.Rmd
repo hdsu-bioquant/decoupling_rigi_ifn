@@ -149,7 +149,7 @@ seurat@meta.data %>% colnames
 ```
 
 
-## Selected cell types (panel `scatterplot_rig_vs_stat_selected_cell_types.pdf`)
+## Selected cell types (panel `scatterplot_rig_vs_stat_selected_cell_types_union_set.pdf`)
 
 RIG-I-only vs STAT-only scores of cells with SARS-CoV-2 (+) strand
 transcripts (`SARS-CoV-2-p > 0`) in nine selected cell types, coloured by
@@ -207,14 +207,14 @@ ggplot(aes(x = rigi_only2,
 
 p_all
 pdf(paste0(path2figures,
-           "/scatterplot_rig_vs_stat_selected_cell_types.pdf"),
+           "/scatterplot_rig_vs_stat_selected_cell_types_union_set.pdf"),
     width=8, height=7)
 p_all
 dev.off()
 ```
 
 
-## Virtual gathering (panel `gathering_loske_dataset.pdf`)
+## Virtual gathering (panel `gathering_loske_dataset_union_set.pdf`)
 
 Quadrant thresholds are computed from cells of SARS-CoV-2 negative donors
 (99.99 % quantile of `stat_only1`, 99.959 % quantile of `rigi_only2`).
@@ -260,7 +260,7 @@ gathering_loske <- md %>%  ggplot(aes(x = rigi_only2, y = stat_only1, color = qu
 gathering_loske
 
 pdf(paste0(path2figures,
-           '/gathering_loske_dataset.pdf'),
+           '/gathering_loske_dataset_union_set.pdf'),
     width=5, height=2.75)
 gathering_loske
 dev.off()
@@ -274,7 +274,7 @@ table(md$covid, md$quadrant, useNA = 'ifany')
 ```
 
 
-## Cell-type composition of the quadrants (panel `barplots_cell_types_qII.pdf`)
+## Cell-type composition of the quadrants (panel `barplots_cell_types_qII_union_set.pdf`)
 
 **Provenance of this panel.** The figure panel
 `/media/ag-cherrmann/cramirez/interferon_model/figures/2026_May/barplots_cell_types_qII.pdf`
@@ -626,7 +626,7 @@ barplots_cell_types <- ggplot(
 
 
 pdf(paste0(path2figures,
-           '/barplots_cell_types_qII.pdf'),
+           '/barplots_cell_types_qII_union_set.pdf'),
     width=7.0, height=3.0)
 barplots_cell_types
 dev.off()
@@ -635,18 +635,18 @@ barplots_cell_types
 ```
 
 The proportions and the Fisher-test results behind the panel are saved
-to `analysis/figure_03/barplots_cell_types_qII_data.xlsx`.
+to `analysis/figure_03/barplots_cell_types_qII_data_union_set.xlsx`.
 
 ```{r saving_barplot_data}
 writexl::write_xlsx(
         plot_df %>%
                 mutate(detailed_clusters = as.character(detailed_clusters)),
-        path = paste0(path2analysis, "/barplots_cell_types_qII_data.xlsx")
+        path = paste0(path2analysis, "/barplots_cell_types_qII_data_union_set.xlsx")
 )
 ```
 
 
-## Neutrophils of SARS-CoV-2 positive donors (panel `neutrophils_features_scov2pos.pdf`)
+## Neutrophils of SARS-CoV-2 positive donors (panel `neutrophils_features_scov2pos_union_set.pdf`)
 
 Neutrophils carrying SARS-CoV-2 transcripts (`SARS-CoV-2-p > 0` or
 `SARS-CoV-2-m > 0`) from SARS-CoV-2 positive donors (10-12 days post
@@ -763,7 +763,7 @@ gridExtra::grid.arrange(neu_sarscov2,
 
 
 pdf(paste0(path2figures,
-           '/neutrophils_features_scov2pos.pdf'),
+           '/neutrophils_features_scov2pos_union_set.pdf'),
     height=4.0, width=14)
 gridExtra::grid.arrange(neu_sarscov2,
                         neu_stage,
@@ -779,7 +779,7 @@ RIG-I-only score (`rigi_only2 < 0.5`) and all neutrophils with
 `stat_only1 >= 0.25`, as in the original analysis. This subset is the
 input of the differential expression analysis (children vs adults) in
 `supplementary_figure_03.Rmd`, and is saved to
-`analysis/figure_03/seurat_neutrophils_scov2pos_children_vs_adults.rds`.
+`analysis/figure_03/seurat_neutrophils_scov2pos_children_vs_adults_union_set.rds`.
 
 ```{r neutrophil_subset, fig.width=5.5, fig.height=4}
 selected_cells <- df_signatures %>%
@@ -801,7 +801,7 @@ seurat_subset$covid_kid1 %>% table
 
 saveRDS(seurat_subset,
         file = paste0(path2analysis,
-                      "/seurat_neutrophils_scov2pos_children_vs_adults.rds"))
+                      "/seurat_neutrophils_scov2pos_children_vs_adults_union_set.rds"))
 ```
 
 
