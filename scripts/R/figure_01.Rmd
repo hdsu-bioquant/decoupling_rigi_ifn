@@ -12,7 +12,9 @@ output:
 ---
 
 
-This is a modification.
+This is a modification of the main branch in which I show the consequence
+of using the UNION of the RIGI and IFN sets of dynamically regulated genes
+instead of using the NON-OVERLAPPED genes between both sets.
 
 This markdown reproduces the panels of **Figure 1**. We define two
 gene signatures that decouple the RIG-I and the IFNR (JAK/STAT) downstream
@@ -259,6 +261,9 @@ sapply(list(ifn_only=ifn_only,
             rigi_only=rigi_only,
             shared_genes=shared_genes),
        length)
+
+unique(c(ifn_set, ko_set)) %>% length()
+unique(c(ifn_only, rigi_only, shared_genes)) %>% length()
 ```
 
 
@@ -480,13 +485,31 @@ hm
 
 # Concatenated PCA (IFN + RIG-I KO) (Figure 1)
 
+## Previously
+
 For the PCA we remove the shared genes in order to remove the common signal
 and isolate the RIG-I-only and IFN-only programs. VST values of the IFN and
 RIG-I KO samples are concatenated.
 
+## Here
+
+I use the UNION of all the genes (rig1-only, ifn-only and shared, 1300).
+
 
 ```{r}
-concatenated_genes <- unique(c(ifn_only, rigi_only))
+## These are the non-overlapped genes 
+#concatenated_genes <- unique(c(ifn_only, rigi_only))
+
+## Then, here I use the UNION
+concatenated_genes <- unique(c(ifn_only, rigi_only, shared_genes))
+
+## I remove the RELA related genes
+path2rela_degs <- "/media/bq-storage/ag-cherrmann/cramirez/data/spat_trans/cervical_cancer/effect_RelA.csv"
+rela_degs <- read_csv(path2rela_degs) %>%
+                filter(list == "RelA-dependent") %>%
+                pull(ensembl_id)
+concatenated_genes <- concatenated_genes[ ! concatenated_genes %in% rela_degs]
+
 length(concatenated_genes)
 
 ## dsRNA RIG-I KO matrix
@@ -571,7 +594,7 @@ pc12_projection <- projection_annotated_df %>%
     axis.title = element_text(size = 18)
   )
 
-pdf(file.path(path2figures, 'pca_concatenated_aleksandr_ko_ifn_genes_noWT.pdf'),
+pdf(file.path(path2figures, 'pca_concatenated_aleksandr_ko_ifn_genes_noWT_union_set.pdf'),
     width=6, height=5)
 pc12_projection
 dev.off()
@@ -589,7 +612,7 @@ saveRDS(list(pca = pca_concatenated,
              intersected_genes = intersected_genes,
              pc1_var = pc1_var,
              pc2_var = pc2_var),
-        file.path(path2analysis, 'pca_concatenated.rds'))
+        file.path(path2analysis, 'pca_concatenated_union_set.rds'))
 ```
 
 
@@ -670,12 +693,13 @@ signatures_gene_symbol_df <- lapply(signatures_gene_symbol,
                                     })
 writexl::write_xlsx(
         x = signatures_gene_symbol_df,
-        path = file.path(path2analysis, 'rigi_vs_stat_only_signatures.xlsx')
+        path = file.path(path2analysis, 'rigi_vs_stat_only_signatures_union_set.xlsx')
 )
 saveRDS(signatures_gene_symbol, path2signs, compress = TRUE)
 
-original_signatures <- readRDS(file.path(path2project,
-                                         'analysis/2026_May/rigi_vs_stat_only_signatures.rds'))
+original_signatures <- readRDS(
+        file.path(path2project,
+                 'analysis/2026_May/rigi_vs_stat_only_signatures.rds'))
 identical(original_signatures, signatures_gene_symbol)
 ```
 
@@ -753,7 +777,7 @@ scores_plot <- a549_cells@meta.data %>%
     legend.text  = element_text(size = 11)
   )
 
-pdf(file.path(path2figures, 'scoring_ifn_rig_ionly_signatures.pdf'),
+pdf(file.path(path2figures, 'scoring_ifn_rig_ionly_signatures_union_set.pdf'),
     width=12, height=4.5)
 gridExtra::grid.arrange(umap_plot, scores_plot, ncol = 2)
 dev.off()
@@ -1017,7 +1041,7 @@ p2
 
 
 ```{r, fig.width=5, fig.height=3.5}
-pdf(file.path(path2figures, "scatterplot_scores_rigi_stat_viralgo.pdf"),
+pdf(file.path(path2figures, "scatterplot_scores_rigi_stat_viralgo_union_set.pdf"),
     width=5, height=3.5)
 p1 / p2
 dev.off()
